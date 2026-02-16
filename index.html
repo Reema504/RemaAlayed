@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rema Alayed - Junior Technical Project Manager supporting governance, digital transformation, and ISO compliance initiatives.">
+    <title>Rema Alayed | Junior Technical Project Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e293b;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-light: #64748b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --border-color: #e2e8f0;
+            --divider-color: #cbd5e1;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            background-color: var(--bg-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 20px;
+        }
+
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .hero {
+            padding: 200px 0 130px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: 3.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.65rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 28px;
+            letter-spacing: -0.3px;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            margin-bottom: 38px;
+            max-width: 650px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 34px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s ease;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+
+        .section-line {
+            width: 70px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 0 auto 24px;
+            border-radius: 2px;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--divider-color), transparent);
+            margin: 50px 0;
+        }
+
+        .about {
+            padding: 100px 0;
+            background: var(--bg-primary);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+        }
+
+        .about-text p {
+            margin-bottom: 24px;
+            color: var(--text-secondary);
+            font-size: 1.0625rem;
+            line-height: 1.85;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 26px 20px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .about-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .info-card {
+            background: var(--bg-secondary);
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.125rem;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .info-item {
+            color: var(--text-secondary);
+        }
+
+        .info-item strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .info-item p {
+            margin-bottom: 10px;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        .info-detail {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .experience {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .experience-card {
+            background: var(--bg-primary);
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .experience-title {
+            font-size: 1.625rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .experience-company {
+            font-size: 1.125rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .experience-meta {
+            text-align: right;
+        }
+
+        .experience-location,
+        .experience-duration {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            margin-bottom: 6px;
+        }
+
+        .experience-description {
+            font-size: 1.0625rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.85;
+        }
+
+        .experience-highlights h4 {
+            font-size: 1.125rem;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .highlights-list {
+            list-style: none;
+        }
+
+        .highlights-list li {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 22px;
+            color: var(--text-secondary);
+            line-height: 1.85;
+        }
+
+        .highlights-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .highlights-list strong {
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .projects {
+            padding: 100px 0;
+            background: var(--bg-primary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            padding: 38px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--primary-color);
+            transition: 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .project-number {
+            display: inline-block;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            background: rgba(30, 58, 138, 0.1);
+            padding: 7px 16px;
+            border-radius: 6px;
+            margin-bottom: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .project-title {
+            font-size: 1.375rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            line-height: 1.3;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            line-height: 1.75;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            font-size: 0.8125rem;
+            padding: 7px 15px;
+            background: white;
+            color: var(--primary-color);
+            border-radius: 6px;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-details {
+            list-style: none;
+        }
+
+        .project-details li {
+            position: relative;
+            padding-left: 26px;
+            margin-bottom: 13px;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        .project-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .skills {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 45px;
+        }
+
+        .skills-category {
+            background: var(--bg-primary);
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 32px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-tag {
+            padding: 14px 18px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            transition: 0.2s ease;
+            text-align: center;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--primary-color);
+            background: rgba(30, 58, 138, 0.05);
+            color: var(--primary-color);
+        }
+
+        .certifications {
+            padding: 100px 0;
+            background: var(--bg-primary);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cert-card {
+            background: var(--bg-secondary);
+            padding: 45px;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: 0.3s ease;
+        }
+
+        .cert-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cert-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 28px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cert-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+
+        .cert-status {
+            font-size: 1.0625rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .cert-detail {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .contact {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--bg-primary);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .contact-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 22px;
+            background: rgba(30, 58, 138, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-card h3 {
+            font-size: 1.1875rem;
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .contact-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 35px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9375rem;
+        }
+
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 75px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s ease;
+                box-shadow: var(--shadow-lg);
+                padding: 35px 0;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-link {
+                padding: 16px 0;
+                display: block;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 160px 0 100px;
+            }
+
+            .hero-title {
+                font-size: 2.75rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .section-title {
+                font-size: 2.25rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .experience-meta {
+                text-align: left;
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Rema Alayed</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label">Technical Project Management</div>
+                <h1 class="hero-title">Rema Alayed</h1>
+                <h2 class="hero-subtitle">Junior Technical Project Manager</h2>
+                <p class="hero-description">
+                    Supporting structured project delivery across governance, cybersecurity compliance, and digital transformation initiatives. Experienced in ISO-aligned documentation, stakeholder coordination, and maintaining accountability throughout project lifecycles.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I am a Junior Technical Project Manager based in Riyadh, Saudi Arabia, with a Bachelor of Science in 
+                        Computer Science – Network Security from King Saud University. My professional foundation combines 
+                        technical understanding with structured project delivery methodologies.
+                    </p>
+                    <p>
+                        Through a 7-month cooperative training program in cybersecurity consulting, I developed practical experience in 
+                        preparing technical documentation, governance frameworks, and compliance materials aligned with 
+                        ISO standards (27001, 9001, 31000, 38500, 22301) and NCA frameworks.
+                    </p>
+                    <p>
+                        I am committed to supporting well-documented project outcomes that align with organizational objectives 
+                        and regulatory requirements. Currently advancing my professional credentials through the Project Management 
+                        Professional (PMP) certification program.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">7</div>
+                            <div class="stat-label">Months Structured Consulting Training</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Governance & Digital Transformation Engagements</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">ISO Frameworks Exposure</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-info">
+                    <div class="info-card">
+                        <h3>Education</h3>
+                        <div class="info-item">
+                            <strong>Bachelor of Science</strong>
+                            <p>Computer Science – Network Security</p>
+                            <p class="info-detail">King Saud University</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h3>Location</h3>
+                        <div class="info-item">
+                            <p>Riyadh, Saudi Arabia</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h3>Specialization</h3>
+                        <div class="info-item">
+                            <p>Cybersecurity Governance</p>
+                            <p>Digital Transformation</p>
+                            <p>ISO Compliance Documentation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Professional Experience</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-title">Cooperative Training Program</h3>
+                        <p class="experience-company">RMG Networks</p>
+                    </div>
+                    <div class="experience-meta">
+                        <span class="experience-location">Riyadh, Saudi Arabia</span>
+                        <span class="experience-duration">7 Months</span>
+                    </div>
+                </div>
+                <p class="experience-description">
+                    Cybersecurity consulting engagement focused on IT governance and digital transformation initiatives 
+                    across government and private sector entities.
+                </p>
+                <div class="experience-highlights">
+                    <h4>Key Responsibilities & Contributions</h4>
+                    <ul class="highlights-list">
+                        <li>
+                            <strong>Documentation Ownership:</strong> Prepared technical documentation, formal proposals, 
+                            and structured reports aligned with ISO frameworks (27001, 9001, 31000, 38500, 22301, 56001)
+                        </li>
+                        <li>
+                            <strong>Governance Alignment:</strong> Supported cybersecurity governance documentation and 
+                            compliance mapping aligned with NCA frameworks
+                        </li>
+                        <li>
+                            <strong>Digital Transformation Support:</strong> Contributed to multi-phase digital transformation 
+                            initiatives across government and private sector organizations
+                        </li>
+                        <li>
+                            <strong>ISO Compliance:</strong> Developed documentation supporting organizational readiness 
+                            toward ISO certification across multiple standards
+                        </li>
+                        <li>
+                            <strong>Stakeholder Coordination:</strong> Coordinated documentation review cycles and organized 
+                            structured deliverables across institutional architecture, quality management, and knowledge transfer phases
+                        </li>
+                        <li>
+                            <strong>Executive Reporting:</strong> Prepared management-level reports ensuring transparency 
+                            and strategic alignment with organizational objectives
+                        </li>
+                        <li>
+                            <strong>Process Accountability:</strong> Maintained structured documentation tracking systems 
+                            to ensure continuity and accountability throughout project phases
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="section-divider"></div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Project Highlights</h2>
+                <div class="section-line"></div>
+                <p class="section-description">
+                    Documentation and governance contributions across digital transformation and compliance initiatives
+                </p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-number">01</div>
+                    <h3 class="project-title">Digital Transformation Documentation Project</h3>
+                    <p class="project-description">
+                        Multi-phase documentation initiative supporting institutional readiness and compliance 
+                        across digital transformation programs.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Documentation</span>
+                        <span class="tag">Compliance</span>
+                        <span class="tag">Governance</span>
+                    </div>
+                    <ul class="project-details">
+                        <li>Institutional architecture documentation</li>
+                        <li>Digital transformation measurement standards</li>
+                        <li>Quality management implementation frameworks</li>
+                        <li>Knowledge transfer workshop materials</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">02</div>
+                    <h3 class="project-title">Cybersecurity Governance Project</h3>
+                    <p class="project-description">
+                        Governance documentation and compliance mapping initiative for cybersecurity frameworks 
+                        aligned with national and international standards.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">NCA Frameworks</span>
+                        <span class="tag">ISO 27001</span>
+                        <span class="tag">Risk Management</span>
+                    </div>
+                    <ul class="project-details">
+                        <li>Governance framework documentation</li>
+                        <li>Compliance mapping and gap analysis</li>
+                        <li>Security policy documentation</li>
+                        <li>Stakeholder coordination materials</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">03</div>
+                    <h3 class="project-title">ISO Qualification Support Project</h3>
+                    <p class="project-description">
+                        Comprehensive documentation initiative supporting organizational readiness toward 
+                        ISO certification across multiple standards.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">ISO 9001</span>
+                        <span class="tag">ISO 27001</span>
+                        <span class="tag">Certification</span>
+                    </div>
+                    <ul class="project-details">
+                        <li>Process documentation and mapping</li>
+                        <li>Quality management system documentation</li>
+                        <li>Compliance evidence compilation</li>
+                        <li>Audit preparation materials</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">04</div>
+                    <h3 class="project-title">Innovation Management System Kickoff</h3>
+                    <p class="project-description">
+                        Documentation preparation supporting ISO 56001 innovation management system 
+                        project initiation and structured deliverables.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">ISO 56001</span>
+                        <span class="tag">Innovation</span>
+                        <span class="tag">Strategy</span>
+                    </div>
+                    <ul class="project-details">
+                        <li>Project initiation documentation</li>
+                        <li>Innovation framework structure</li>
+                        <li>Stakeholder engagement materials</li>
+                        <li>Implementation roadmap documentation</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="section-divider"></div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Skills & Expertise</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skills-category">
+                    <h3 class="category-title">Project Management & Governance</h3>
+                    <div class="skills-list">
+                        <div class="skill-tag">Project Documentation</div>
+                        <div class="skill-tag">ISO 27001</div>
+                        <div class="skill-tag">ISO 9001</div>
+                        <div class="skill-tag">ISO 31000</div>
+                        <div class="skill-tag">ISO 38500</div>
+                        <div class="skill-tag">ISO 22301</div>
+                        <div class="skill-tag">Stakeholder Coordination</div>
+                        <div class="skill-tag">Governance Documentation</div>
+                        <div class="skill-tag">Compliance Mapping</div>
+                        <div class="skill-tag">Risk Assessment</div>
+                        <div class="skill-tag">NCA Frameworks</div>
+                        <div class="skill-tag">Process Documentation</div>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3 class="category-title">Technical Foundation</h3>
+                    <div class="skills-list">
+                        <div class="skill-tag">TCP/IP</div>
+                        <div class="skill-tag">VLANs</div>
+                        <div class="skill-tag">OSPF</div>
+                        <div class="skill-tag">ACLs</div>
+                        <div class="skill-tag">NAT</div>
+                        <div class="skill-tag">Security Monitoring</div>
+                        <div class="skill-tag">Digital Forensics</div>
+                        <div class="skill-tag">Wireshark</div>
+                        <div class="skill-tag">Nmap</div>
+                        <div class="skill-tag">Autopsy</div>
+                        <div class="skill-tag">Cisco Packet Tracer</div>
+                        <div class="skill-tag">Network Security</div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-divider"></div>
+        </div>
+    </section>
+
+    <section class="certifications">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Certifications & Professional Affiliations</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="cert-title">Project Management Professional (PMP)</h3>
+                    <p class="cert-status">In Progress</p>
+                    <p class="cert-detail">35 Contact Hours Completed</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3 class="cert-title">Saudi Council of Engineers</h3>
+                    <p class="cert-status">Active Member</p>
+                    <p class="cert-detail">Professional Membership</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get in Touch</h2>
+                <div class="section-line"></div>
+                <p class="section-description">
+                    Open to opportunities in technical project management, governance, and digital transformation
+                </p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>Location</h3>
+                    <p>Riyadh, Saudi Arabia</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3>Email</h3>
+                    <a href="mailto:Reema.129@icloud.com">Reema.129@icloud.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Rema Alayed. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            navbar.style.boxShadow = window.pageYOffset > 100 ? '0 4px 12px rgba(0, 0, 0, 0.1)' : '0 1px 3px rgba(0, 0, 0, 0.05)';
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - navbar.offsetHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
